@@ -45,6 +45,10 @@ MAX_TOKENS = 25
 
 SCORE_REFERENCE = 100
 SCORE_PARTNER_EXACT = 80
+# partner and amount, and the bill says it is paid from this journal: decides between equal bills
+SCORE_PARTNER_EXACT_JOURNAL = 85
+# amount and means of payment, no partner: shown, below the default for booking automatically
+SCORE_PAY_JOURNAL = 70
 SCORE_AMOUNT_UNIQUE = 60
 SCORE_PARTNER_ONLY = 30
 
@@ -236,6 +240,12 @@ class AccountBankStatementLine(models.Model):
                 return True
         return False
 
+    def _matcher_expected_journal(self, move):
+        """Journal the document expects its payment from (optional field of another module)."""
+        if "hb_pay_journal_id" not in move._fields:
+            return self.env["account.journal"]
+        return move.sudo().hb_pay_journal_id
+
     def _matcher_search(self):
         """Return ``{account.move.line: (score, rule)}`` for this line.
 
@@ -269,6 +279,10 @@ class AccountBankStatementLine(models.Model):
             lambda a: float_is_zero(abs(a.amount_residual) - target,
                                     precision_rounding=precision))
 
+        if "hb_pay_journal_id" in self.env["account.move"]._fields:
+            pool |= AML.search(
+                base_domain + [("move_id.hb_pay_journal_id", "=", self.journal_id.id)], limit=200)
+
         # --- Stage 2: scoring ------------------------------------------------
         found = {}
 
@@ -280,13 +294,18 @@ class AccountBankStatementLine(models.Model):
         for aml in pool:
             amount_ok = float_is_zero(abs(aml.amount_residual) - target,
                                       precision_rounding=precision)
-            if amount_ok:
+            expected = self._matcher_expected_journal(aml.move_id)
+            fits = bool(expected) and expected == self.journal_id
+            # a document expected from another journal is not guessed on the amount alone
+            if amount_ok and (fits or not expected):
                 amount_hits |= aml
             partner_ok = partner and aml.partner_id.commercial_partner_id == partner
             if self._matcher_reference_hit(aml.move_id, haystack):
                 remember(aml, SCORE_REFERENCE, "reference")
             elif partner_ok and amount_ok:
-                remember(aml, SCORE_PARTNER_EXACT, "partner_amount")
+                remember(aml, SCORE_PARTNER_EXACT_JOURNAL if fits else SCORE_PARTNER_EXACT, "partner_amount")
+            elif amount_ok and fits:
+                remember(aml, SCORE_PAY_JOURNAL, "pay_journal")
             elif partner_ok:
                 remember(aml, SCORE_PARTNER_ONLY, "partner")
 

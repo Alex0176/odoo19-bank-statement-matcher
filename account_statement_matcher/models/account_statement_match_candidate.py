@@ -59,6 +59,7 @@ class AccountStatementMatchCandidate(models.Model):
         selection=[
             ("reference", "Reference found"),
             ("partner_amount", "Partner and amount"),
+            ("pay_journal", "Amount and means of payment"),
             ("amount_unique", "Unique amount"),
             ("partner", "Partner only"),
         ],

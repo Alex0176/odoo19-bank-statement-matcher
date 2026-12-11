@@ -977,3 +977,8 @@ msgstr "%s offene Zeilen: Die Suche läuft im Hintergrund."
 #. module: account_statement_matcher
 msgid "%(n)s open lines searched again, %(f)s with a suggestion."
 msgstr "%(n)s offene Zeilen erneut durchsucht, %(f)s mit Vorschlag."
+
+#. module: account_statement_matcher
+#: model:ir.model.fields.selection,name:account_statement_matcher.selection__account_statement_match_candidate__rule__pay_journal
+msgid "Amount and means of payment"
+msgstr "Betrag und Zahlungsart"
