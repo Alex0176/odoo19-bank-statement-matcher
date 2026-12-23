@@ -36,12 +36,24 @@ msgstr ""
 #. module: account_statement_matcher
 #. odoo-python
 #: code:addons/account_statement_matcher/models/account_bank_statement_line.py:0
+msgid "%(n)s open lines searched again, %(f)s with a suggestion."
+msgstr "%(n)s offene Zeilen erneut durchsucht, %(f)s mit Vorschlag."
+
+#. module: account_statement_matcher
+#. odoo-python
+#: code:addons/account_statement_matcher/models/account_bank_statement_line.py:0
 msgid ""
 "%s has no date and cannot be reconciled. Such rows usually come from a "
 "migration; the date has to be corrected on the document first."
 msgstr ""
 "%s hat kein Datum und kann nicht ausgeglichen werden. Solche Zeilen stammen "
 "meist aus einer Migration; das Datum muss zuerst am Beleg berichtigt werden."
+
+#. module: account_statement_matcher
+#. odoo-python
+#: code:addons/account_statement_matcher/wizard/payroll_voucher_wizard.py:0
+msgid "%s is already booked in this journal."
+msgstr "%s ist in diesem Journal bereits gebucht."
 
 #. module: account_statement_matcher
 #. odoo-python
@@ -54,6 +66,20 @@ msgstr "%s ist bereits ausgeglichen. Bitte erneut suchen."
 #: code:addons/account_statement_matcher/wizard/statement_match_wizard.py:0
 msgid "%s line(s) searched again."
 msgstr "%s Zeile(n) erneut durchsucht."
+
+#. module: account_statement_matcher
+#. odoo-python
+#: code:addons/account_statement_matcher/models/account_bank_statement_line.py:0
+msgid "%s open lines: the search runs in the background."
+msgstr "%s offene Zeilen: Die Suche läuft im Hintergrund."
+
+#. module: account_statement_matcher
+#. odoo-python
+#: code:addons/account_statement_matcher/models/account_bank_statement_line.py:0
+msgid "%s was already paid back; it cannot be taken out of the private list."
+msgstr ""
+"%s wurde schon zurückgezahlt und kann nicht mehr aus der Privatliste "
+"genommen werden."
 
 #. module: account_statement_matcher
 #: model:ir.model.fields,help:account_statement_matcher.field_account_statement_match_candidate__score
@@ -89,6 +115,28 @@ msgstr ""
 "                        erfasst werden, findet „Erneut suchen“."
 
 #. module: account_statement_matcher
+#: model:ir.model.fields,help:account_statement_matcher.field_account_bank_statement_line__matcher_private
+msgid ""
+"A payment made with the company account or card that is not a company "
+"expense (for example holiday costs). The private amounts are summed up in "
+"'Private payments' and transferred back from the private account."
+msgstr ""
+"Eine Zahlung über das Firmenkonto oder die Firmenkarte, die kein "
+"Firmenaufwand ist (zum Beispiel Urlaubskosten). Die privaten Beträge werden "
+"unter „Private Zahlungen“ summiert und vom Privatkonto zurücküberwiesen."
+
+#. module: account_statement_matcher
+#: model:ir.model.fields,field_description:account_statement_matcher.field_account_bank_statement_line__journal_private_account_id
+#: model:ir.model.fields,field_description:account_statement_matcher.field_account_journal__matcher_private_account_id
+msgid "Account for private payments"
+msgstr "Konto für private Zahlungen"
+
+#. module: account_statement_matcher
+#: model:ir.model.fields,field_description:account_statement_matcher.field_account_statement_payroll_account__code
+msgid "Account on the voucher"
+msgstr "Konto am Beleg"
+
+#. module: account_statement_matcher
 #: model:ir.model.fields,field_description:account_statement_matcher.field_account_statement_booking_rule__active
 msgid "Active"
 msgstr "Aktiv"
@@ -104,6 +152,16 @@ msgid "Ambiguous"
 msgstr "Mehrdeutig"
 
 #. module: account_statement_matcher
+#: model:ir.model.fields.selection,name:account_statement_matcher.selection__account_statement_match_candidate__rule__pay_journal
+msgid "Amount and means of payment"
+msgstr "Betrag und Zahlungsart"
+
+#. module: account_statement_matcher
+#: model:ir.model.constraint,message:account_statement_matcher.constraint_account_statement_payroll_account_code_company_uniq
+msgid "An account of the voucher is mapped once per company."
+msgstr "Ein Konto des Belegs wird je Unternehmen einmal zugeordnet."
+
+#. module: account_statement_matcher
 #: model_terms:ir.ui.view,arch_db:account_statement_matcher.view_statement_line_matcher_form
 msgid "Apply best suggestion"
 msgstr "Besten Vorschlag übernehmen"
@@ -114,6 +172,7 @@ msgid "Archived"
 msgstr "Archiviert"
 
 #. module: account_statement_matcher
+#: model_terms:ir.ui.view,arch_db:account_statement_matcher.view_match_candidate_for_move
 #: model_terms:ir.ui.view,arch_db:account_statement_matcher.view_statement_line_matcher_form
 msgid "Assign"
 msgstr "Zuordnen"
@@ -147,6 +206,17 @@ msgid "Assign this document"
 msgstr "Diesen Beleg zuordnen"
 
 #. module: account_statement_matcher
+#. odoo-python
+#: code:addons/account_statement_matcher/models/account_move.py:0
+msgid "Assign to a bank line"
+msgstr "Einer Bankzeile zuordnen"
+
+#. module: account_statement_matcher
+#: model_terms:ir.ui.view,arch_db:account_statement_matcher.view_move_form_matcher_assign
+msgid "Assign to bank line"
+msgstr "Bankzeile zuordnen"
+
+#. module: account_statement_matcher
 #: model_terms:ir.ui.view,arch_db:account_statement_matcher.view_statement_match_wizard_form
 msgid "Assign unambiguous matches"
 msgstr "Eindeutige Treffer zuordnen"
@@ -157,15 +227,32 @@ msgid "Assigned"
 msgstr "Zugeordnet"
 
 #. module: account_statement_matcher
+#: model:ir.model.fields,field_description:account_statement_matcher.field_account_statement_match_candidate__line_amount
+msgid "Bank Amount"
+msgstr "Bankbetrag"
+
+#. module: account_statement_matcher
+#: model:ir.model.fields,field_description:account_statement_matcher.field_account_statement_match_candidate__line_date
+msgid "Bank Date"
+msgstr "Bankdatum"
+
+#. module: account_statement_matcher
 #: model_terms:ir.ui.view,arch_db:account_statement_matcher.view_statement_line_matcher_form
 msgid "Bank Line"
 msgstr "Bankzeile"
 
 #. module: account_statement_matcher
+#. odoo-python
+#: code:addons/account_statement_matcher/models/account_bank_statement_line.py:0
 #: model:ir.actions.act_window,name:account_statement_matcher.action_statement_line_matcher
 #: model:ir.ui.menu,name:account_statement_matcher.menu_statement_matcher
 msgid "Bank Line Assignment"
 msgstr "Bankzeilen-Zuordnung"
+
+#. module: account_statement_matcher
+#: model:ir.actions.server,name:account_statement_matcher.ir_cron_refresh_open_ir_actions_server
+msgid "Bank Line Assignment: search open lines again"
+msgstr "Bankzeilen zuordnen: offene Zeilen erneut suchen"
 
 #. module: account_statement_matcher
 #: model:ir.model,name:account_statement_matcher.model_account_statement_booking_rule
@@ -173,9 +260,19 @@ msgid "Bank Line Booking Rule"
 msgstr "Buchungsregel für Bankzeilen"
 
 #. module: account_statement_matcher
+#: model:ir.model,name:account_statement_matcher.model_account_statement_booking_rule_split
+msgid "Bank Line Booking Rule Split"
+msgstr "Aufteilung einer Buchungsregel"
+
+#. module: account_statement_matcher
 #: model:ir.ui.menu,name:account_statement_matcher.menu_booking_rule
 msgid "Bank Line Booking Rules"
 msgstr "Buchungsregeln für Bankzeilen"
+
+#. module: account_statement_matcher
+#: model:ir.model.fields,field_description:account_statement_matcher.field_account_move__matcher_candidate_count
+msgid "Bank Line Suggestions"
+msgstr "Bankzeilen-Vorschläge"
 
 #. module: account_statement_matcher
 #: model_terms:ir.ui.view,arch_db:account_statement_matcher.view_statement_line_matcher_list
@@ -194,12 +291,25 @@ msgid "Bank Statement Match Suggestion"
 msgstr "Zuordnungsvorschlag Kontoauszug"
 
 #. module: account_statement_matcher
+#: model:ir.model.fields,field_description:account_statement_matcher.field_account_statement_match_candidate__line_text
+msgid "Bank Text"
+msgstr "Buchungstext der Bank"
+
+#. module: account_statement_matcher
+#: model:ir.actions.server,name:account_statement_matcher.action_server_book_private
+#: model_terms:ir.ui.view,arch_db:account_statement_matcher.view_statement_line_matcher_form
+msgid "Book as private"
+msgstr "Als privat buchen"
+
+#. module: account_statement_matcher
 #: model_terms:ir.ui.view,arch_db:account_statement_matcher.view_statement_line_matcher_form
 msgid "Book by rule"
 msgstr "Nach Regel buchen"
 
 #. module: account_statement_matcher
 #: model:ir.model.fields,field_description:account_statement_matcher.field_account_statement_booking_rule__account_id
+#: model:ir.model.fields,field_description:account_statement_matcher.field_account_statement_booking_rule_split__account_id
+#: model:ir.model.fields,field_description:account_statement_matcher.field_account_statement_payroll_account__account_id
 msgid "Book on account"
 msgstr "Buchen auf Konto"
 
@@ -228,6 +338,11 @@ msgid "Booking Rules"
 msgstr "Buchungsregeln"
 
 #. module: account_statement_matcher
+#: model:ir.model.fields,field_description:account_statement_matcher.field_account_statement_payroll_voucher_wizard__date
+msgid "Booking date"
+msgstr "Buchungsdatum"
+
+#. module: account_statement_matcher
 #: model_terms:ir.ui.view,arch_db:account_statement_matcher.view_statement_line_matcher_search
 msgid "Booking rule"
 msgstr "Buchungsregel"
@@ -243,12 +358,25 @@ msgid "Both"
 msgstr "Beides"
 
 #. module: account_statement_matcher
+#: model_terms:ir.ui.view,arch_db:account_statement_matcher.view_payroll_voucher_wizard_form
+#: model_terms:ir.ui.view,arch_db:account_statement_matcher.view_private_settle_wizard_form
+msgid "Cancel"
+msgstr "Abbrechen"
+
+#. module: account_statement_matcher
 #: model_terms:ir.ui.view,arch_db:account_statement_matcher.view_statement_match_wizard_form
 msgid "Close"
 msgstr "Schließen"
 
 #. module: account_statement_matcher
+#: model:ir.model.fields,field_description:account_statement_matcher.field_account_statement_booking_rule_split__code
+msgid "Code"
+msgstr "Kürzel"
+
+#. module: account_statement_matcher
 #: model:ir.model.fields,field_description:account_statement_matcher.field_account_statement_booking_rule__company_id
+#: model:ir.model.fields,field_description:account_statement_matcher.field_account_statement_payroll_account__company_id
+#: model:ir.model.fields,field_description:account_statement_matcher.field_account_statement_payroll_voucher_wizard__company_id
 msgid "Company"
 msgstr "Unternehmen"
 
@@ -259,6 +387,7 @@ msgstr "Firmenwährung"
 
 #. module: account_statement_matcher
 #: model:ir.model.fields,field_description:account_statement_matcher.field_account_statement_match_candidate__score
+#: model_terms:ir.ui.view,arch_db:account_statement_matcher.view_match_candidate_for_move
 #: model_terms:ir.ui.view,arch_db:account_statement_matcher.view_statement_line_matcher_form
 msgid "Confidence"
 msgstr "Vertrauenswert"
@@ -275,23 +404,46 @@ msgstr ""
 " aber einzeln bestätigt werden."
 
 #. module: account_statement_matcher
+#: model:ir.model.fields,field_description:account_statement_matcher.field_account_statement_private_settle_wizard__count
+msgid "Count"
+msgstr "Anzahl"
+
+#. module: account_statement_matcher
 #: model_terms:ir.actions.act_window,help:account_statement_matcher.action_booking_rule
 msgid "Create a booking rule"
 msgstr "Buchungsregel anlegen"
 
 #. module: account_statement_matcher
+#: model_terms:ir.ui.view,arch_db:account_statement_matcher.view_payroll_voucher_wizard_form
+msgid "Create entry"
+msgstr "Buchung anlegen"
+
+#. module: account_statement_matcher
 #: model:ir.model.fields,field_description:account_statement_matcher.field_account_statement_booking_rule__create_uid
+#: model:ir.model.fields,field_description:account_statement_matcher.field_account_statement_booking_rule_split__create_uid
 #: model:ir.model.fields,field_description:account_statement_matcher.field_account_statement_match_candidate__create_uid
 #: model:ir.model.fields,field_description:account_statement_matcher.field_account_statement_match_wizard__create_uid
+#: model:ir.model.fields,field_description:account_statement_matcher.field_account_statement_payroll_account__create_uid
+#: model:ir.model.fields,field_description:account_statement_matcher.field_account_statement_payroll_voucher_wizard__create_uid
+#: model:ir.model.fields,field_description:account_statement_matcher.field_account_statement_private_settle_wizard__create_uid
 msgid "Created by"
 msgstr "Erstellt von"
 
 #. module: account_statement_matcher
 #: model:ir.model.fields,field_description:account_statement_matcher.field_account_statement_booking_rule__create_date
+#: model:ir.model.fields,field_description:account_statement_matcher.field_account_statement_booking_rule_split__create_date
 #: model:ir.model.fields,field_description:account_statement_matcher.field_account_statement_match_candidate__create_date
 #: model:ir.model.fields,field_description:account_statement_matcher.field_account_statement_match_wizard__create_date
+#: model:ir.model.fields,field_description:account_statement_matcher.field_account_statement_payroll_account__create_date
+#: model:ir.model.fields,field_description:account_statement_matcher.field_account_statement_payroll_voucher_wizard__create_date
+#: model:ir.model.fields,field_description:account_statement_matcher.field_account_statement_private_settle_wizard__create_date
 msgid "Created on"
 msgstr "Erstellt am"
+
+#. module: account_statement_matcher
+#: model:ir.model.fields,field_description:account_statement_matcher.field_account_statement_private_settle_wizard__currency_id
+msgid "Currency"
+msgstr "Währung"
 
 #. module: account_statement_matcher
 #: model:ir.model.fields,field_description:account_statement_matcher.field_account_statement_booking_rule__direction
@@ -301,9 +453,14 @@ msgstr "Richtung"
 #. module: account_statement_matcher
 #: model:ir.model.fields,field_description:account_statement_matcher.field_account_bank_statement_line__display_name
 #: model:ir.model.fields,field_description:account_statement_matcher.field_account_journal__display_name
+#: model:ir.model.fields,field_description:account_statement_matcher.field_account_move__display_name
 #: model:ir.model.fields,field_description:account_statement_matcher.field_account_statement_booking_rule__display_name
+#: model:ir.model.fields,field_description:account_statement_matcher.field_account_statement_booking_rule_split__display_name
 #: model:ir.model.fields,field_description:account_statement_matcher.field_account_statement_match_candidate__display_name
 #: model:ir.model.fields,field_description:account_statement_matcher.field_account_statement_match_wizard__display_name
+#: model:ir.model.fields,field_description:account_statement_matcher.field_account_statement_payroll_account__display_name
+#: model:ir.model.fields,field_description:account_statement_matcher.field_account_statement_payroll_voucher_wizard__display_name
+#: model:ir.model.fields,field_description:account_statement_matcher.field_account_statement_private_settle_wizard__display_name
 msgid "Display Name"
 msgstr "Anzeigename"
 
@@ -320,6 +477,11 @@ msgid "Document Date"
 msgstr "Belegdatum"
 
 #. module: account_statement_matcher
+#: model:ir.model.fields,help:account_statement_matcher.field_account_statement_payroll_voucher_wizard__date
+msgid "Empty: the last day of the month the voucher is for."
+msgstr "Leer: der letzte Tag des Monats, für den der Beleg gilt."
+
+#. module: account_statement_matcher
 #: model_terms:ir.ui.view,arch_db:account_statement_matcher.view_statement_line_matcher_search
 msgid "Has suggestion"
 msgstr "Mit Vorschlag"
@@ -327,11 +489,24 @@ msgstr "Mit Vorschlag"
 #. module: account_statement_matcher
 #: model:ir.model.fields,field_description:account_statement_matcher.field_account_bank_statement_line__id
 #: model:ir.model.fields,field_description:account_statement_matcher.field_account_journal__id
+#: model:ir.model.fields,field_description:account_statement_matcher.field_account_move__id
 #: model:ir.model.fields,field_description:account_statement_matcher.field_account_statement_booking_rule__id
+#: model:ir.model.fields,field_description:account_statement_matcher.field_account_statement_booking_rule_split__id
 #: model:ir.model.fields,field_description:account_statement_matcher.field_account_statement_match_candidate__id
 #: model:ir.model.fields,field_description:account_statement_matcher.field_account_statement_match_wizard__id
+#: model:ir.model.fields,field_description:account_statement_matcher.field_account_statement_payroll_account__id
+#: model:ir.model.fields,field_description:account_statement_matcher.field_account_statement_payroll_voucher_wizard__id
+#: model:ir.model.fields,field_description:account_statement_matcher.field_account_statement_private_settle_wizard__id
 msgid "ID"
-msgstr ""
+msgstr "ID"
+
+#. module: account_statement_matcher
+#: model:ir.actions.act_window,name:account_statement_matcher.action_payroll_voucher_wizard
+#: model:ir.model,name:account_statement_matcher.model_account_statement_payroll_voucher_wizard
+#: model:ir.ui.menu,name:account_statement_matcher.menu_payroll_voucher
+#: model_terms:ir.ui.view,arch_db:account_statement_matcher.view_payroll_voucher_wizard_form
+msgid "Import Payroll Voucher"
+msgstr "Lohn-Buchungsbeleg einlesen"
 
 #. module: account_statement_matcher
 #: model_terms:ir.actions.act_window,help:account_statement_matcher.action_statement_line_matcher
@@ -342,9 +517,27 @@ msgstr ""
 
 #. module: account_statement_matcher
 #: model:ir.model,name:account_statement_matcher.model_account_journal
+#: model:ir.model.fields,field_description:account_statement_matcher.field_account_statement_payroll_voucher_wizard__journal_id
 #: model_terms:ir.ui.view,arch_db:account_statement_matcher.view_statement_line_matcher_search
 msgid "Journal"
+msgstr "Journal"
+
+#. module: account_statement_matcher
+#. odoo-python
+#: code:addons/account_statement_matcher/models/account_bank_statement_line.py:0
+msgid "Journal %s has no account for private payments (journal settings)."
 msgstr ""
+"Journal %s hat kein Konto für private Zahlungen (Journal-Einstellungen)."
+
+#. module: account_statement_matcher
+#: model:ir.model.fields,field_description:account_statement_matcher.field_account_statement_match_candidate__line_currency_id
+msgid "Journal Currency"
+msgstr "Journalwährung"
+
+#. module: account_statement_matcher
+#: model:ir.model,name:account_statement_matcher.model_account_move
+msgid "Journal Entry"
+msgstr "Buchungssatz"
 
 #. module: account_statement_matcher
 #: model:ir.model.fields,field_description:account_statement_matcher.field_account_statement_booking_rule__keywords
@@ -353,17 +546,50 @@ msgstr "Stichwörter"
 
 #. module: account_statement_matcher
 #: model:ir.model.fields,field_description:account_statement_matcher.field_account_statement_booking_rule__write_uid
+#: model:ir.model.fields,field_description:account_statement_matcher.field_account_statement_booking_rule_split__write_uid
 #: model:ir.model.fields,field_description:account_statement_matcher.field_account_statement_match_candidate__write_uid
 #: model:ir.model.fields,field_description:account_statement_matcher.field_account_statement_match_wizard__write_uid
+#: model:ir.model.fields,field_description:account_statement_matcher.field_account_statement_payroll_account__write_uid
+#: model:ir.model.fields,field_description:account_statement_matcher.field_account_statement_payroll_voucher_wizard__write_uid
+#: model:ir.model.fields,field_description:account_statement_matcher.field_account_statement_private_settle_wizard__write_uid
 msgid "Last Updated by"
 msgstr "Zuletzt aktualisiert von"
 
 #. module: account_statement_matcher
 #: model:ir.model.fields,field_description:account_statement_matcher.field_account_statement_booking_rule__write_date
+#: model:ir.model.fields,field_description:account_statement_matcher.field_account_statement_booking_rule_split__write_date
 #: model:ir.model.fields,field_description:account_statement_matcher.field_account_statement_match_candidate__write_date
 #: model:ir.model.fields,field_description:account_statement_matcher.field_account_statement_match_wizard__write_date
+#: model:ir.model.fields,field_description:account_statement_matcher.field_account_statement_payroll_account__write_date
+#: model:ir.model.fields,field_description:account_statement_matcher.field_account_statement_payroll_voucher_wizard__write_date
+#: model:ir.model.fields,field_description:account_statement_matcher.field_account_statement_private_settle_wizard__write_date
 msgid "Last Updated on"
 msgstr "Zuletzt aktualisiert am"
+
+#. module: account_statement_matcher
+#: model_terms:ir.actions.act_window,help:account_statement_matcher.action_private_payments
+msgid ""
+"Mark a statement line as private in the bank line assignment. Here the private\n"
+"            amounts are summed up for the transfer back to the company account."
+msgstr ""
+"Markieren Sie eine Auszugszeile in der Bankzuordnung als privat. Hier werden die privaten\n"
+"            Beträge für die Rücküberweisung auf das Firmenkonto summiert."
+
+#. module: account_statement_matcher
+#: model_terms:ir.ui.view,arch_db:account_statement_matcher.view_private_settle_wizard_form
+msgid "Mark as paid back"
+msgstr "Als zurückgezahlt markieren"
+
+#. module: account_statement_matcher
+#: model:ir.actions.server,name:account_statement_matcher.action_server_mark_private
+#: model_terms:ir.ui.view,arch_db:account_statement_matcher.view_statement_line_matcher_form
+msgid "Mark as private"
+msgstr "Als privat markieren"
+
+#. module: account_statement_matcher
+#: model:ir.actions.act_window,name:account_statement_matcher.action_private_settle_wizard
+msgid "Mark private payments as paid back"
+msgstr "Private Zahlungen als zurückgezahlt markieren"
 
 #. module: account_statement_matcher
 #: model:ir.model.fields,field_description:account_statement_matcher.field_account_bank_statement_line__matcher_candidate_ids
@@ -372,6 +598,7 @@ msgstr "Zuordnungsvorschläge"
 
 #. module: account_statement_matcher
 #: model:ir.model.fields,field_description:account_statement_matcher.field_account_statement_match_candidate__rule
+#: model_terms:ir.ui.view,arch_db:account_statement_matcher.view_match_candidate_for_move
 #: model_terms:ir.ui.view,arch_db:account_statement_matcher.view_statement_line_matcher_form
 msgid "Matched by"
 msgstr "Gefunden über"
@@ -398,6 +625,11 @@ msgid "Name"
 msgstr "Name"
 
 #. module: account_statement_matcher
+#: model:ir.model.fields,field_description:account_statement_matcher.field_account_statement_payroll_account__name
+msgid "Name on the voucher"
+msgstr "Bezeichnung am Beleg"
+
+#. module: account_statement_matcher
 #. odoo-python
 #: code:addons/account_statement_matcher/models/account_bank_statement_line.py:0
 msgid "No booking rule matches %s."
@@ -418,6 +650,38 @@ msgstr "Kein Treffer"
 #: model:ir.model.fields.selection,name:account_statement_matcher.selection__account_bank_statement_line__matcher_state__none
 msgid "No match found"
 msgstr "Kein Treffer gefunden"
+
+#. module: account_statement_matcher
+#. odoo-python
+#: code:addons/account_statement_matcher/wizard/private_settle_wizard.py:0
+msgid "No open private payment is selected."
+msgstr "Es ist keine offene private Zahlung ausgewählt."
+
+#. module: account_statement_matcher
+#. odoo-python
+#: code:addons/account_statement_matcher/wizard/payroll_voucher_wizard.py:0
+msgid ""
+"No posting voucher found in the file: a page titled 'Buchungsbeleg' with "
+"account, name and amount per line is expected."
+msgstr ""
+"Kein Buchungsbeleg in der Datei gefunden: Erwartet wird eine Seite mit dem "
+"Titel „Buchungsbeleg“ und Konto, Bezeichnung und Betrag je Zeile."
+
+#. module: account_statement_matcher
+#: model_terms:ir.actions.act_window,help:account_statement_matcher.action_private_payments
+msgid "No private payments."
+msgstr "Keine privaten Zahlungen."
+
+#. module: account_statement_matcher
+#: model:ir.model.fields,field_description:account_statement_matcher.field_account_bank_statement_line__matcher_private_open
+msgid "Not paid back yet"
+msgstr "Noch nicht zurückgezahlt"
+
+#. module: account_statement_matcher
+#: model:ir.actions.server,name:account_statement_matcher.action_server_unmark_private
+#: model_terms:ir.ui.view,arch_db:account_statement_matcher.view_statement_line_matcher_form
+msgid "Not private"
+msgstr "Nicht privat"
 
 #. module: account_statement_matcher
 #: model:ir.model.fields.selection,name:account_statement_matcher.selection__account_bank_statement_line__matcher_state__todo
@@ -482,6 +746,17 @@ msgid "Open Item"
 msgstr "Offener Posten"
 
 #. module: account_statement_matcher
+#: model:ir.model.fields,field_description:account_statement_matcher.field_account_bank_statement_line__matcher_private_settled_ref
+msgid "Paid back by"
+msgstr "Zurückgezahlt per"
+
+#. module: account_statement_matcher
+#: model:ir.model.fields,field_description:account_statement_matcher.field_account_bank_statement_line__matcher_private_settled_date
+#: model:ir.model.fields,field_description:account_statement_matcher.field_account_statement_private_settle_wizard__date
+msgid "Paid back on"
+msgstr "Zurückgezahlt am"
+
+#. module: account_statement_matcher
 #: model:ir.model.fields,field_description:account_statement_matcher.field_account_statement_match_candidate__partner_id
 #: model_terms:ir.ui.view,arch_db:account_statement_matcher.view_statement_line_matcher_search
 msgid "Partner"
@@ -499,6 +774,24 @@ msgstr "Nur Partner"
 
 #. module: account_statement_matcher
 #. odoo-python
+#: code:addons/account_statement_matcher/wizard/payroll_voucher_wizard.py:0
+msgid "Payroll %s"
+msgstr "Lohnverrechnung %s"
+
+#. module: account_statement_matcher
+#: model:ir.model,name:account_statement_matcher.model_account_statement_payroll_account
+msgid "Payroll Voucher Account"
+msgstr "Konto des Lohn-Buchungsbelegs"
+
+#. module: account_statement_matcher
+#: model:ir.actions.act_window,name:account_statement_matcher.action_payroll_account
+#: model:ir.ui.menu,name:account_statement_matcher.menu_payroll_account
+#: model_terms:ir.ui.view,arch_db:account_statement_matcher.view_payroll_account_list
+msgid "Payroll Voucher Accounts"
+msgstr "Konten des Lohn-Buchungsbelegs"
+
+#. module: account_statement_matcher
+#. odoo-python
 #: code:addons/account_statement_matcher/models/account_bank_statement_line.py:0
 msgid "Pick an open item first."
 msgstr "Bitte zuerst einen offenen Posten auswählen."
@@ -512,6 +805,35 @@ msgstr ""
 "Wählen Sie selbst einen offenen Posten, wenn kein Vorschlag passt, zum "
 "Beispiel wenn die Zahlung zu einem Beleg gehört, den die Suche nicht kennen "
 "kann."
+
+#. module: account_statement_matcher
+#: model:ir.model.fields,field_description:account_statement_matcher.field_account_bank_statement_line__matcher_private
+#: model_terms:ir.ui.view,arch_db:account_statement_matcher.view_statement_line_matcher_search
+msgid "Private"
+msgstr "Privat"
+
+#. module: account_statement_matcher
+#: model:ir.actions.act_window,name:account_statement_matcher.action_private_payments
+#: model:ir.ui.menu,name:account_statement_matcher.menu_private_payments
+msgid "Private Payments"
+msgstr "Private Zahlungen"
+
+#. module: account_statement_matcher
+#: model:ir.model.fields,field_description:account_statement_matcher.field_account_statement_private_settle_wizard__line_ids
+#: model_terms:ir.ui.view,arch_db:account_statement_matcher.view_statement_line_private_list
+msgid "Private payments"
+msgstr "Private Zahlungen"
+
+#. module: account_statement_matcher
+#: model:ir.model,name:account_statement_matcher.model_account_statement_private_settle_wizard
+#: model_terms:ir.ui.view,arch_db:account_statement_matcher.view_private_settle_wizard_form
+msgid "Private payments paid back"
+msgstr "Private Zahlungen zurückgezahlt"
+
+#. module: account_statement_matcher
+#: model_terms:ir.ui.view,arch_db:account_statement_matcher.view_statement_line_matcher_search
+msgid "Private, not paid back"
+msgstr "Privat, noch nicht zurückgezahlt"
 
 #. module: account_statement_matcher
 #. odoo-python
@@ -534,6 +856,11 @@ msgstr "Referenz"
 #: model:ir.model.fields.selection,name:account_statement_matcher.selection__account_statement_match_candidate__rule__reference
 msgid "Reference found"
 msgstr "Referenz gefunden"
+
+#. module: account_statement_matcher
+#: model:ir.model.fields,field_description:account_statement_matcher.field_account_statement_private_settle_wizard__reference
+msgid "Reference of the transfer"
+msgstr "Verwendungszweck der Überweisung"
 
 #. module: account_statement_matcher
 #: model:ir.model.fields.selection,name:account_statement_matcher.selection__account_journal__matcher_auto_apply_min_score__80
@@ -593,6 +920,11 @@ msgstr ""
 "sobald neue Belege erfasst wurden."
 
 #. module: account_statement_matcher
+#: model:ir.model.fields,field_description:account_statement_matcher.field_account_statement_booking_rule_split__rule_id
+msgid "Rule"
+msgstr "Regel"
+
+#. module: account_statement_matcher
 #. odoo-python
 #: code:addons/account_statement_matcher/models/account_statement_booking_rule.py:0
 msgid ""
@@ -624,6 +956,11 @@ msgid "Search again"
 msgstr "Erneut suchen"
 
 #. module: account_statement_matcher
+#: model_terms:ir.ui.view,arch_db:account_statement_matcher.view_statement_line_matcher_list
+msgid "Search all open lines again"
+msgstr "Alle offenen Zeilen erneut suchen"
+
+#. module: account_statement_matcher
 #: model_terms:ir.ui.view,arch_db:account_statement_matcher.view_statement_line_matcher_form
 msgid "Search an open invoice, bill, credit note or payment..."
 msgstr "Offene Rechnung, Eingangsrechnung, Gutschrift oder Zahlung suchen …"
@@ -641,6 +978,7 @@ msgstr ""
 
 #. module: account_statement_matcher
 #: model:ir.model.fields,field_description:account_statement_matcher.field_account_statement_booking_rule__sequence
+#: model:ir.model.fields,field_description:account_statement_matcher.field_account_statement_booking_rule_split__sequence
 msgid "Sequence"
 msgstr "Reihenfolge"
 
@@ -655,6 +993,61 @@ msgid "Several equal matches"
 msgstr "Mehrere gleichwertige Treffer"
 
 #. module: account_statement_matcher
+#: model:ir.model.fields,help:account_statement_matcher.field_account_statement_booking_rule__split_ids
+msgid ""
+"Some payments say in their text what they consist of. A payment of payroll "
+"taxes to an Austrian tax office reads 2602+41250L+19500DB+1750DZ: the "
+"period, then each amount in cents followed by the code of the tax. With one "
+"line per code here, such a payment is booked in parts, each on its own "
+"account. When the text names a code that is not listed, or the parts do not "
+"add up to the payment, the whole amount goes to the account of the rule. A "
+"text whose parts add up under these codes makes the rule apply even without "
+"a keyword."
+msgstr ""
+"Manche Zahlungen sagen im Text, woraus sie bestehen. Eine Zahlung der "
+"Lohnabgaben an ein österreichisches Finanzamt lautet "
+"2602+41250L+19500DB+1750DZ: der Zeitraum, dann jeder Betrag in Cent, gefolgt"
+" vom Kürzel der Abgabe. Mit einer Zeile je Kürzel wird so eine Zahlung in "
+"Teilen gebucht, jeder auf sein Konto. Nennt der Text ein Kürzel, das hier "
+"fehlt, oder ergeben die Teile nicht die Zahlung, geht der ganze Betrag auf "
+"das Konto der Regel. Ein Text, dessen Teile unter diesen Kürzeln aufgehen, "
+"lässt die Regel auch ohne Stichwort greifen."
+
+#. module: account_statement_matcher
+#. odoo-python
+#: code:addons/account_statement_matcher/models/account_statement_booking_rule.py:0
+msgid ""
+"Split %(code)s: %(account)s is a receivable, payable, bank or credit card "
+"account. A rule books on a plain account; open items are settled by the "
+"search."
+msgstr ""
+"Aufteilung %(code)s: %(account)s ist ein Forderungs-, Verbindlichkeits-, "
+"Bank- oder Kreditkartenkonto. Eine Regel bucht auf ein einfaches Konto; "
+"offene Posten gleicht die Suche aus."
+
+#. module: account_statement_matcher
+#: model:ir.model.fields,field_description:account_statement_matcher.field_account_statement_booking_rule__split_ids
+#: model_terms:ir.ui.view,arch_db:account_statement_matcher.view_booking_rule_form
+msgid "Split by amounts in the text"
+msgstr "Nach Beträgen im Text aufteilen"
+
+#. module: account_statement_matcher
+#. odoo-python
+#: code:addons/account_statement_matcher/models/account_statement_booking_rule.py:0
+msgid ""
+"Split code %s: a code is one to six letters, as they follow the amount in "
+"the bank text."
+msgstr ""
+"Kürzel %s: Ein Kürzel besteht aus ein bis sechs Buchstaben, so wie sie im "
+"Banktext auf den Betrag folgen."
+
+#. module: account_statement_matcher
+#. odoo-python
+#: code:addons/account_statement_matcher/models/account_bank_statement_line.py:0
+msgid "Splitting %s left the entry unbalanced."
+msgstr "Die Aufteilung von %s hat die Buchung unausgeglichen hinterlassen."
+
+#. module: account_statement_matcher
 #: model:ir.model.fields,field_description:account_statement_matcher.field_account_statement_match_candidate__statement_line_id
 msgid "Statement Line"
 msgstr "Auszugszeile"
@@ -663,6 +1056,12 @@ msgstr "Auszugszeile"
 #: model:ir.model.fields,field_description:account_statement_matcher.field_account_statement_match_wizard__line_ids
 msgid "Statement Lines"
 msgstr "Auszugszeilen"
+
+#. module: account_statement_matcher
+#. odoo-python
+#: code:addons/account_statement_matcher/models/account_bank_statement_line.py:0
+msgid "Statement line %s has no single open counterpart line."
+msgstr "Die Bankzeile %s hat keine einzelne offene Gegenzeile."
 
 #. module: account_statement_matcher
 #. odoo-python
@@ -681,6 +1080,20 @@ msgid "Statement line %s is already assigned."
 msgstr "Die Kontoauszugszeile %s ist bereits zugeordnet."
 
 #. module: account_statement_matcher
+#: model:ir.model.fields,help:account_statement_matcher.field_account_bank_statement_line__journal_private_account_id
+#: model:ir.model.fields,help:account_statement_matcher.field_account_journal__matcher_private_account_id
+msgid ""
+"Statement lines marked as private (for example a holiday paid with the "
+"company card) are booked on this account by 'Book as private': a claim "
+"against the owner that is settled when the amount is transferred back. Leave"
+" empty to only mark them."
+msgstr ""
+"Als privat markierte Auszugszeilen (zum Beispiel ein mit der Firmenkarte "
+"bezahlter Urlaub) werden mit „Als privat buchen“ auf dieses Konto gebucht: "
+"eine Forderung an den Inhaber, die mit der Rücküberweisung ausgeglichen "
+"wird. Leer lassen, um nur zu markieren."
+
+#. module: account_statement_matcher
 #: model:ir.model.fields,field_description:account_statement_matcher.field_account_journal__matcher_auto_suggest
 msgid "Suggest matches on import"
 msgstr "Beim Import Zuordnung vorschlagen"
@@ -697,6 +1110,11 @@ msgid "Suggestions"
 msgstr "Vorschläge"
 
 #. module: account_statement_matcher
+#: model_terms:ir.ui.view,arch_db:account_statement_matcher.view_statement_line_matcher_form
+msgid "The amount is booked on the private account of the journal. Continue?"
+msgstr "Der Betrag wird auf das Privatkonto des Journals gebucht. Fortfahren?"
+
+#. module: account_statement_matcher
 #: model:ir.model.fields,help:account_statement_matcher.field_account_statement_booking_rule__auto_apply
 msgid ""
 "The bulk action books lines matched by this rule on its own. Without it the "
@@ -711,6 +1129,40 @@ msgstr ""
 #: code:addons/account_statement_matcher/models/account_bank_statement_line.py:0
 msgid "The counterpart line of %s disappeared while assigning it."
 msgstr "Die Gegenbuchung von %s ist beim Zuordnen verschwunden."
+
+#. module: account_statement_matcher
+#: model:ir.model.fields,help:account_statement_matcher.field_account_bank_statement_line__matcher_private_settled_date
+msgid "The day the private amount was transferred back to the company."
+msgstr ""
+"Der Tag, an dem der private Betrag an die Firma zurücküberwiesen wurde."
+
+#. module: account_statement_matcher
+#. odoo-python
+#: code:addons/account_statement_matcher/wizard/payroll_voucher_wizard.py:0
+msgid "The file could not be read as a PDF: %s"
+msgstr "Die Datei konnte nicht als PDF gelesen werden: %s"
+
+#. module: account_statement_matcher
+#: model:ir.model.fields,help:account_statement_matcher.field_account_statement_booking_rule_split__code
+msgid ""
+"The letters that follow the amount in the bank text, for example L, DB or "
+"DZ."
+msgstr ""
+"Die Buchstaben, die im Banktext auf den Betrag folgen, zum Beispiel L, DB "
+"oder DZ."
+
+#. module: account_statement_matcher
+#: model_terms:ir.ui.view,arch_db:account_statement_matcher.view_payroll_voucher_wizard_form
+msgid ""
+"The posting voucher of the payroll run becomes a draft journal entry:\n"
+"                    gross salary and employer's charges as expenses, net pay, taxes and\n"
+"                    contributions on their clearing accounts. Booking rules then clear\n"
+"                    those accounts with the payments."
+msgstr ""
+"Aus dem Buchungsbeleg der Lohnverrechnung wird eine Buchung im Entwurf: "
+"Bruttogehalt und Dienstgeberabgaben als Aufwand, Nettolohn, Steuern und "
+"Beiträge auf ihren Verrechnungskonten. Buchungsregeln gleichen diese Konten "
+"dann mit den Zahlungen aus."
 
 #. module: account_statement_matcher
 #: model:ir.model.fields,help:account_statement_matcher.field_account_statement_match_candidate__amount_residual
@@ -755,9 +1207,31 @@ msgstr ""
 "zuordnen."
 
 #. module: account_statement_matcher
+#. odoo-python
+#: code:addons/account_statement_matcher/wizard/payroll_voucher_wizard.py:0
+msgid "The voucher does not balance: debit and credit differ by %s."
+msgstr "Der Beleg geht nicht auf: Soll und Haben weichen um %s ab."
+
+#. module: account_statement_matcher
+#. odoo-python
+#: code:addons/account_statement_matcher/wizard/payroll_voucher_wizard.py:0
+msgid "The voucher names no month; enter the booking date."
+msgstr "Der Beleg nennt keinen Monat; bitte das Buchungsdatum eintragen."
+
+#. module: account_statement_matcher
 #: model_terms:ir.ui.view,arch_db:account_statement_matcher.view_booking_rule_form
 msgid "Then"
 msgstr "Dann"
+
+#. module: account_statement_matcher
+#. odoo-python
+#: code:addons/account_statement_matcher/wizard/payroll_voucher_wizard.py:0
+msgid ""
+"These accounts of the voucher are not mapped to an account of the company (Accounting > Configuration > Payroll Voucher Accounts):\n"
+"%s"
+msgstr ""
+"Diese Konten des Belegs sind keinem Konto des Unternehmens zugeordnet (Buchhaltung > Konfiguration > Konten des Lohn-Buchungsbelegs):\n"
+"%s"
 
 #. module: account_statement_matcher
 #: model_terms:ir.ui.view,arch_db:account_statement_matcher.view_statement_match_wizard_form
@@ -778,10 +1252,17 @@ msgstr ""
 "Zwischenkonto gebucht. Fortfahren?"
 
 #. module: account_statement_matcher
+#: model_terms:ir.ui.view,arch_db:account_statement_matcher.view_private_settle_wizard_form
 #: model_terms:ir.ui.view,arch_db:account_statement_matcher.view_statement_line_matcher_list
+#: model_terms:ir.ui.view,arch_db:account_statement_matcher.view_statement_line_private_list
 #: model_terms:ir.ui.view,arch_db:account_statement_matcher.view_statement_match_wizard_form
 msgid "Total"
 msgstr "Summe"
+
+#. module: account_statement_matcher
+#: model:ir.model.fields,field_description:account_statement_matcher.field_account_statement_private_settle_wizard__total
+msgid "Total to transfer"
+msgstr "Zu überweisender Betrag"
 
 #. module: account_statement_matcher
 #: model_terms:ir.ui.view,arch_db:account_statement_matcher.view_statement_line_matcher_search
@@ -797,6 +1278,16 @@ msgstr "Zuordnung aufheben"
 #: model:ir.model.fields.selection,name:account_statement_matcher.selection__account_statement_match_candidate__rule__amount_unique
 msgid "Unique amount"
 msgstr "Eindeutiger Betrag"
+
+#. module: account_statement_matcher
+#: model:ir.model.fields,field_description:account_statement_matcher.field_account_statement_payroll_voucher_wizard__voucher_file
+msgid "Voucher (PDF)"
+msgstr "Buchungsbeleg (PDF)"
+
+#. module: account_statement_matcher
+#: model:ir.model.fields,field_description:account_statement_matcher.field_account_statement_payroll_voucher_wizard__voucher_filename
+msgid "Voucher Filename"
+msgstr "Dateiname des Belegs"
 
 #. module: account_statement_matcher
 #: model:ir.model.fields,help:account_statement_matcher.field_account_bank_statement_line__matcher_hint
@@ -815,323 +1306,12 @@ msgid "When"
 msgstr "Wenn"
 
 #. module: account_statement_matcher
-#. odoo-python
-#: code:addons/account_statement_matcher/models/account_bank_statement_line.py:0
-msgid "purchase.order"
-msgstr ""
-
-#: code:addons/account_statement_matcher/models/account_bank_statement_line.py:0
-msgid "%s was already paid back; it cannot be taken out of the private list."
-msgstr ""
-"%s wurde schon zurückgezahlt und kann nicht mehr aus der Privatliste "
-"genommen werden."
-
-#: model:ir.model.fields,field_description:account_statement_matcher.field_account_bank_statement_line__journal_private_account_id
-#: model:ir.model.fields,field_description:account_statement_matcher.field_account_journal__matcher_private_account_id
-msgid "Account for private payments"
-msgstr "Konto für private Zahlungen"
-
-#: model:ir.actions.server,name:account_statement_matcher.action_server_book_private
-#: model_terms:ir.ui.view,arch_db:account_statement_matcher.view_statement_line_matcher_form
-msgid "Book as private"
-msgstr "Als privat buchen"
-
-#: model_terms:ir.ui.view,arch_db:account_statement_matcher.view_private_settle_wizard_form
-msgid "Cancel"
-msgstr "Abbrechen"
-
-#: model:ir.model.fields,field_description:account_statement_matcher.field_account_statement_private_settle_wizard__count
-msgid "Count"
-msgstr "Anzahl"
-
-#: model:ir.model.fields,field_description:account_statement_matcher.field_account_statement_private_settle_wizard__currency_id
-msgid "Currency"
-msgstr "Währung"
-
-#: code:addons/account_statement_matcher/models/account_bank_statement_line.py:0
-msgid "Journal %s has no account for private payments (journal settings)."
-msgstr ""
-"Journal %s hat kein Konto für private Zahlungen (Journal-Einstellungen)."
-
-#: model_terms:ir.ui.view,arch_db:account_statement_matcher.view_private_settle_wizard_form
-msgid "Mark as paid back"
-msgstr "Als zurückgezahlt markieren"
-
-#: model:ir.actions.server,name:account_statement_matcher.action_server_mark_private
-#: model_terms:ir.ui.view,arch_db:account_statement_matcher.view_statement_line_matcher_form
-msgid "Mark as private"
-msgstr "Als privat markieren"
-
-#: model:ir.actions.act_window,name:account_statement_matcher.action_private_settle_wizard
-msgid "Mark private payments as paid back"
-msgstr "Private Zahlungen als zurückgezahlt markieren"
-
-#: code:addons/account_statement_matcher/wizard/private_settle_wizard.py:0
-msgid "No open private payment is selected."
-msgstr "Es ist keine offene private Zahlung ausgewählt."
-
-#: model_terms:ir.actions.act_window,help:account_statement_matcher.action_private_payments
-msgid "No private payments."
-msgstr "Keine privaten Zahlungen."
-
-#: model:ir.model.fields,field_description:account_statement_matcher.field_account_bank_statement_line__matcher_private_open
-msgid "Not paid back yet"
-msgstr "Noch nicht zurückgezahlt"
-
-#: model:ir.actions.server,name:account_statement_matcher.action_server_unmark_private
-#: model_terms:ir.ui.view,arch_db:account_statement_matcher.view_statement_line_matcher_form
-msgid "Not private"
-msgstr "Nicht privat"
-
-#: model:ir.model.fields,field_description:account_statement_matcher.field_account_bank_statement_line__matcher_private_settled_ref
-msgid "Paid back by"
-msgstr "Zurückgezahlt per"
-
-#: model:ir.model.fields,field_description:account_statement_matcher.field_account_bank_statement_line__matcher_private_settled_date
-#: model:ir.model.fields,field_description:account_statement_matcher.field_account_statement_private_settle_wizard__date
-msgid "Paid back on"
-msgstr "Zurückgezahlt am"
-
-#: model:ir.model.fields,field_description:account_statement_matcher.field_account_bank_statement_line__matcher_private
-#: model_terms:ir.ui.view,arch_db:account_statement_matcher.view_statement_line_matcher_search
-msgid "Private"
-msgstr "Privat"
-
-#: model:ir.actions.act_window,name:account_statement_matcher.action_private_payments
-#: model:ir.ui.menu,name:account_statement_matcher.menu_private_payments
-msgid "Private Payments"
-msgstr "Private Zahlungen"
-
-#: model:ir.model.fields,field_description:account_statement_matcher.field_account_statement_private_settle_wizard__line_ids
-#: model_terms:ir.ui.view,arch_db:account_statement_matcher.view_statement_line_private_list
-msgid "Private payments"
-msgstr "Private Zahlungen"
-
-#: model:ir.model,name:account_statement_matcher.model_account_statement_private_settle_wizard
-#: model_terms:ir.ui.view,arch_db:account_statement_matcher.view_private_settle_wizard_form
-msgid "Private payments paid back"
-msgstr "Private Zahlungen zurückgezahlt"
-
-#: model_terms:ir.ui.view,arch_db:account_statement_matcher.view_statement_line_matcher_search
-msgid "Private, not paid back"
-msgstr "Privat, noch nicht zurückgezahlt"
-
-#: model:ir.model.fields,field_description:account_statement_matcher.field_account_statement_private_settle_wizard__reference
-msgid "Reference of the transfer"
-msgstr "Verwendungszweck der Überweisung"
-
-#: code:addons/account_statement_matcher/models/account_bank_statement_line.py:0
-msgid "Statement line %s has no single open counterpart line."
-msgstr "Die Bankzeile %s hat keine einzelne offene Gegenzeile."
-
-#: model_terms:ir.ui.view,arch_db:account_statement_matcher.view_statement_line_matcher_form
-msgid "The amount is booked on the private account of the journal. Continue?"
-msgstr "Der Betrag wird auf das Privatkonto des Journals gebucht. Fortfahren?"
-
-#: model:ir.model.fields,help:account_statement_matcher.field_account_bank_statement_line__matcher_private_settled_date
-msgid "The day the private amount was transferred back to the company."
-msgstr ""
-"Der Tag, an dem der private Betrag an die Firma zurücküberwiesen wurde."
-
-#: model:ir.model.fields,field_description:account_statement_matcher.field_account_statement_private_settle_wizard__total
-msgid "Total to transfer"
-msgstr "Zu überweisender Betrag"
-
 #: model_terms:ir.ui.view,arch_db:account_statement_matcher.view_private_settle_wizard_form
 msgid "e.g. transfer of 13.11."
 msgstr "z. B. Überweisung vom 13.11."
 
 #. module: account_statement_matcher
-msgid "Search all open lines again"
-msgstr "Alle offenen Zeilen erneut suchen"
-
-#. module: account_statement_matcher
-msgid "Assign to bank line"
-msgstr "Bankzeile zuordnen"
-
-#. module: account_statement_matcher
-msgid "Assign to a bank line"
-msgstr "Einer Bankzeile zuordnen"
-
-#. module: account_statement_matcher
-msgid "Bank Line Suggestions"
-msgstr "Bankzeilen-Vorschläge"
-
-#. module: account_statement_matcher
-msgid "Bank Date"
-msgstr "Bankdatum"
-
-#. module: account_statement_matcher
-msgid "Bank Text"
-msgstr "Buchungstext der Bank"
-
-#. module: account_statement_matcher
-msgid "Bank Amount"
-msgstr "Bankbetrag"
-
-#. module: account_statement_matcher
-msgid "Bank Line Assignment: search open lines again"
-msgstr "Bankzeilen zuordnen: offene Zeilen erneut suchen"
-
-#. module: account_statement_matcher
-msgid "%s open lines: the search runs in the background."
-msgstr "%s offene Zeilen: Die Suche läuft im Hintergrund."
-
-#. module: account_statement_matcher
-msgid "%(n)s open lines searched again, %(f)s with a suggestion."
-msgstr "%(n)s offene Zeilen erneut durchsucht, %(f)s mit Vorschlag."
-
-#. module: account_statement_matcher
-#: model:ir.model.fields.selection,name:account_statement_matcher.selection__account_statement_match_candidate__rule__pay_journal
-msgid "Amount and means of payment"
-msgstr "Betrag und Zahlungsart"
-
-#. module: account_statement_matcher
-msgid "Split by amounts in the text"
-msgstr "Nach Beträgen im Text aufteilen"
-
-#. module: account_statement_matcher
-msgid ""
-"Some payments say in their text what they consist of. A payment of payroll "
-"taxes to an Austrian tax office reads 2602+41250L+19500DB+1750DZ: the "
-"period, then each amount in cents followed by the code of the tax. With one "
-"line per code here, such a payment is booked in parts, each on its own "
-"account. When the text names a code that is not listed, or the parts do not "
-"add up to the payment, the whole amount goes to the account of the rule. A "
-"text whose parts add up under these codes makes the rule apply even without "
-"a keyword."
-msgstr ""
-"Manche Zahlungen sagen im Text, woraus sie bestehen. Eine Zahlung der "
-"Lohnabgaben an ein österreichisches Finanzamt lautet "
-"2602+41250L+19500DB+1750DZ: der Zeitraum, dann jeder Betrag in Cent, gefolgt"
-" vom Kürzel der Abgabe. Mit einer Zeile je Kürzel wird so eine Zahlung in "
-"Teilen gebucht, jeder auf sein Konto. Nennt der Text ein Kürzel, das hier "
-"fehlt, oder ergeben die Teile nicht die Zahlung, geht der ganze Betrag auf "
-"das Konto der Regel. Ein Text, dessen Teile unter diesen Kürzeln aufgehen, "
-"lässt die Regel auch ohne Stichwort greifen."
-
-#. module: account_statement_matcher
-msgid "Bank Line Booking Rule Split"
-msgstr "Aufteilung einer Buchungsregel"
-
-#. module: account_statement_matcher
-msgid ""
-"The letters that follow the amount in the bank text, for example L, DB or "
-"DZ."
-msgstr ""
-"Die Buchstaben, die im Banktext auf den Betrag folgen, zum Beispiel L, DB "
-"oder DZ."
-
-#. module: account_statement_matcher
-msgid "Code"
-msgstr "Kürzel"
-
-#. module: account_statement_matcher
-msgid ""
-"Split code %s: a code is one to six letters, as they follow the amount in "
-"the bank text."
-msgstr ""
-"Kürzel %s: Ein Kürzel besteht aus ein bis sechs Buchstaben, so wie sie im "
-"Banktext auf den Betrag folgen."
-
-#. module: account_statement_matcher
-msgid ""
-"Split %(code)s: %(account)s is a receivable, payable, bank or credit card "
-"account. A rule books on a plain account; open items are settled by the "
-"search."
-msgstr ""
-"Aufteilung %(code)s: %(account)s ist ein Forderungs-, Verbindlichkeits-, "
-"Bank- oder Kreditkartenkonto. Eine Regel bucht auf ein einfaches Konto; "
-"offene Posten gleicht die Suche aus."
-
-#. module: account_statement_matcher
-msgid "Splitting %s left the entry unbalanced."
-msgstr "Die Aufteilung von %s hat die Buchung unausgeglichen hinterlassen."
-
-#. module: account_statement_matcher
-msgid "Payroll Voucher Account"
-msgstr "Konto des Lohn-Buchungsbelegs"
-
-#. module: account_statement_matcher
-msgid "Payroll Voucher Accounts"
-msgstr "Konten des Lohn-Buchungsbelegs"
-
-#. module: account_statement_matcher
-msgid "Account on the voucher"
-msgstr "Konto am Beleg"
-
-#. module: account_statement_matcher
-msgid "Name on the voucher"
-msgstr "Bezeichnung am Beleg"
-
-#. module: account_statement_matcher
-msgid "An account of the voucher is mapped once per company."
-msgstr "Ein Konto des Belegs wird je Unternehmen einmal zugeordnet."
-
-#. module: account_statement_matcher
-msgid "Import Payroll Voucher"
-msgstr "Lohn-Buchungsbeleg einlesen"
-
-#. module: account_statement_matcher
-msgid "Voucher (PDF)"
-msgstr "Buchungsbeleg (PDF)"
-
-#. module: account_statement_matcher
-msgid "Booking date"
-msgstr "Buchungsdatum"
-
-#. module: account_statement_matcher
-msgid "Empty: the last day of the month the voucher is for."
-msgstr "Leer: der letzte Tag des Monats, für den der Beleg gilt."
-
-#. module: account_statement_matcher
-msgid "The file could not be read as a PDF: %s"
-msgstr "Die Datei konnte nicht als PDF gelesen werden: %s"
-
-#. module: account_statement_matcher
-msgid ""
-"No posting voucher found in the file: a page titled 'Buchungsbeleg' with "
-"account, name and amount per line is expected."
-msgstr ""
-"Kein Buchungsbeleg in der Datei gefunden: Erwartet wird eine Seite mit dem "
-"Titel „Buchungsbeleg“ und Konto, Bezeichnung und Betrag je Zeile."
-
-#. module: account_statement_matcher
-msgid "The voucher does not balance: debit and credit differ by %s."
-msgstr "Der Beleg geht nicht auf: Soll und Haben weichen um %s ab."
-
-#. module: account_statement_matcher
-msgid "The voucher names no month; enter the booking date."
-msgstr "Der Beleg nennt keinen Monat; bitte das Buchungsdatum eintragen."
-
-#. module: account_statement_matcher
-msgid ""
-"These accounts of the voucher are not mapped to an account of the company (Accounting > Configuration > Payroll Voucher Accounts):\n"
-"%s"
-msgstr ""
-"Diese Konten des Belegs sind keinem Konto des Unternehmens zugeordnet (Buchhaltung > Konfiguration > Konten des Lohn-Buchungsbelegs):\n"
-"%s"
-
-#. module: account_statement_matcher
-msgid "Payroll %s"
-msgstr "Lohnverrechnung %s"
-
-#. module: account_statement_matcher
-msgid "%s is already booked in this journal."
-msgstr "%s ist in diesem Journal bereits gebucht."
-
-#. module: account_statement_matcher
-msgid ""
-"The posting voucher of the payroll run becomes a draft journal entry:\n"
-"                    gross salary and employer's charges as expenses, net pay, taxes and\n"
-"                    contributions on their clearing accounts. Booking rules then clear\n"
-"                    those accounts with the payments."
-msgstr ""
-"Aus dem Buchungsbeleg der Lohnverrechnung wird eine Buchung im Entwurf: "
-"Bruttogehalt und Dienstgeberabgaben als Aufwand, Nettolohn, Steuern und "
-"Beiträge auf ihren Verrechnungskonten. Buchungsregeln gleichen diese Konten "
-"dann mit den Zahlungen aus."
-
-#. module: account_statement_matcher
-msgid "Create entry"
-msgstr "Buchung anlegen"
+#. odoo-python
+#: code:addons/account_statement_matcher/models/account_bank_statement_line.py:0
+msgid "purchase.order"
+msgstr "purchase.order"

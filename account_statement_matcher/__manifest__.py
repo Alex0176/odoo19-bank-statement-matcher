@@ -4,7 +4,7 @@
     "name": "Bank Statement Matcher",
     "summary": "Suggest and apply the reconciliation of bank statement lines "
                "with invoices, bills, credit notes and payments",
-    "version": "19.0.1.5.0",
+    "version": "19.0.1.5.1",
     "category": "Accounting/Accounting",
     "author": "Biricon IT Services GmbH",
     "website": "https://github.com/Alex0176/odoo19-bank-statement-matcher",

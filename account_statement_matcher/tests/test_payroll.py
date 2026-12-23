@@ -104,6 +104,9 @@ class TestPayroll(AccountTestInvoicingCommon):
                                     self.salaries: 1000.0, self.charges: 39.0})
         with self.assertRaises(UserError):  # the same month a second time
             wizard._voucher_move_vals([VOUCHER_PAGE])
+        move.ref = "Payroll 12/2026"  # booked by a user of another language
+        with self.assertRaises(UserError):
+            wizard._voucher_move_vals([VOUCHER_PAGE])
 
     def test_voucher_that_does_not_balance_is_refused(self):
         with self.assertRaises(UserError):

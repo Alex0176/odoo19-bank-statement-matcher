@@ -137,10 +137,16 @@ class AccountStatementPayrollVoucherWizard(models.TransientModel):
                 "These accounts of the voucher are not mapped to an account of the "
                 "company (Accounting > Configuration > Payroll Voucher Accounts):\n%s",
                 "\n".join(missing)))
-        reference = _("Payroll %s", (period or booking_date).strftime("%m/%Y"))
+        month = (period or booking_date).strftime("%m/%Y")
+        reference = _("Payroll %s", month)
+        # The reference is written in the language of whoever imported the voucher,
+        # so a second import in another language has to find it all the same.
+        known = {reference, "Payroll %s" % month} | {
+            self.with_context(lang=code).env._("Payroll %s", month)
+            for code, _name in self.env["res.lang"].get_installed()}
         if self.env["account.move"].search_count([
                 ("company_id", "=", self.company_id.id), ("journal_id", "=", self.journal_id.id),
-                ("ref", "=", reference), ("state", "!=", "cancel")]):
+                ("ref", "in", list(known)), ("state", "!=", "cancel")]):
             raise UserError(_("%s is already booked in this journal.", reference))
         return {
             "move_type": "entry", "journal_id": self.journal_id.id, "date": booking_date,
