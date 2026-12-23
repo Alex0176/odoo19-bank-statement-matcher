@@ -980,3 +980,130 @@ msgstr ""
 #: model:ir.model.fields.selection,name:account_statement_matcher.selection__account_statement_match_candidate__rule__pay_journal
 msgid "Amount and means of payment"
 msgstr ""
+
+#. module: account_statement_matcher
+msgid "Split by amounts in the text"
+msgstr ""
+
+#. module: account_statement_matcher
+msgid ""
+"Some payments say in their text what they consist of. A payment of payroll "
+"taxes to an Austrian tax office reads 2602+41250L+19500DB+1750DZ: the "
+"period, then each amount in cents followed by the code of the tax. With one "
+"line per code here, such a payment is booked in parts, each on its own "
+"account. When the text names a code that is not listed, or the parts do not "
+"add up to the payment, the whole amount goes to the account of the rule. A "
+"text whose parts add up under these codes makes the rule apply even without "
+"a keyword."
+msgstr ""
+
+#. module: account_statement_matcher
+msgid "Bank Line Booking Rule Split"
+msgstr ""
+
+#. module: account_statement_matcher
+msgid ""
+"The letters that follow the amount in the bank text, for example L, DB or "
+"DZ."
+msgstr ""
+
+#. module: account_statement_matcher
+msgid "Code"
+msgstr ""
+
+#. module: account_statement_matcher
+msgid ""
+"Split code %s: a code is one to six letters, as they follow the amount in "
+"the bank text."
+msgstr ""
+
+#. module: account_statement_matcher
+msgid ""
+"Split %(code)s: %(account)s is a receivable, payable, bank or credit card "
+"account. A rule books on a plain account; open items are settled by the "
+"search."
+msgstr ""
+
+#. module: account_statement_matcher
+msgid "Splitting %s left the entry unbalanced."
+msgstr ""
+
+#. module: account_statement_matcher
+msgid "Payroll Voucher Account"
+msgstr ""
+
+#. module: account_statement_matcher
+msgid "Payroll Voucher Accounts"
+msgstr ""
+
+#. module: account_statement_matcher
+msgid "Account on the voucher"
+msgstr ""
+
+#. module: account_statement_matcher
+msgid "Name on the voucher"
+msgstr ""
+
+#. module: account_statement_matcher
+msgid "An account of the voucher is mapped once per company."
+msgstr ""
+
+#. module: account_statement_matcher
+msgid "Import Payroll Voucher"
+msgstr ""
+
+#. module: account_statement_matcher
+msgid "Voucher (PDF)"
+msgstr ""
+
+#. module: account_statement_matcher
+msgid "Booking date"
+msgstr ""
+
+#. module: account_statement_matcher
+msgid "Empty: the last day of the month the voucher is for."
+msgstr ""
+
+#. module: account_statement_matcher
+msgid "The file could not be read as a PDF: %s"
+msgstr ""
+
+#. module: account_statement_matcher
+msgid ""
+"No posting voucher found in the file: a page titled 'Buchungsbeleg' with "
+"account, name and amount per line is expected."
+msgstr ""
+
+#. module: account_statement_matcher
+msgid "The voucher does not balance: debit and credit differ by %s."
+msgstr ""
+
+#. module: account_statement_matcher
+msgid "The voucher names no month; enter the booking date."
+msgstr ""
+
+#. module: account_statement_matcher
+msgid ""
+"These accounts of the voucher are not mapped to an account of the company (Accounting > Configuration > Payroll Voucher Accounts):\n"
+"%s"
+msgstr ""
+
+#. module: account_statement_matcher
+msgid "Payroll %s"
+msgstr ""
+
+#. module: account_statement_matcher
+msgid "%s is already booked in this journal."
+msgstr ""
+
+#. module: account_statement_matcher
+msgid ""
+"The posting voucher of the payroll run becomes a draft journal entry:\n"
+"                    gross salary and employer's charges as expenses, net pay, taxes and\n"
+"                    contributions on their clearing accounts. Booking rules then clear\n"
+"                    those accounts with the payments."
+msgstr ""
+
+#. module: account_statement_matcher
+msgid "Create entry"
+msgstr ""

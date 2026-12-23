@@ -20,4 +20,16 @@
               action="action_booking_rule"
               sequence="60"
               groups="account.group_account_manager"/>
+    <menuitem id="menu_payroll_voucher"
+              name="Import Payroll Voucher"
+              parent="account.menu_finance_entries"
+              action="action_payroll_voucher_wizard"
+              sequence="27"
+              groups="account.group_account_user"/>
+    <menuitem id="menu_payroll_account"
+              name="Payroll Voucher Accounts"
+              parent="account.menu_finance_configuration"
+              action="action_payroll_account"
+              sequence="61"
+              groups="account.group_account_manager"/>
 </odoo>

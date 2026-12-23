@@ -638,7 +638,11 @@ class AccountBankStatementLine(models.Model):
                 "Statement line %s has no single open counterpart line; it was "
                 "probably already partly assigned.", self.display_name))
         move = self.move_id
-        suspense.write({"account_id": rule.account_id.id})
+        parts = rule._split_amounts(self._matcher_text(), self.amount)
+        if parts and self.currency_id == self.company_id.currency_id and not self.foreign_currency_id:
+            self._matcher_book_split(suspense, parts)
+        else:
+            suspense.write({"account_id": rule.account_id.id})
         partner = rule.assign_partner_id
         if partner:
             move.line_ids.write({"partner_id": partner.id})
@@ -659,6 +663,45 @@ class AccountBankStatementLine(models.Model):
             self.id, rule.account_id.code, rule.id,
         )
         return True
+
+    def _matcher_book_split(self, suspense, parts):
+        """Replace the counterpart line by one line per part of the payment.
+
+        The first part reuses the counterpart line, the others are added to the
+        entry. Date and total stay as the bank gave them.
+        """
+        self.ensure_one()
+        sign = -1.0 if suspense.balance < 0 else 1.0
+        lines = self.env["account.move.line"].with_context(
+            check_move_validity=False, skip_invoice_sync=True,
+            skip_account_move_synchronization=True, skip_readonly_check=True)
+        label = suspense.name or self.payment_ref or ""
+
+        def values(split, amount):
+            balance = sign * amount
+            return {
+                "account_id": split.account_id.id,
+                "name": "%s (%s)" % (label, split.code.strip().upper()),
+                "debit": balance if balance > 0 else 0.0,
+                "credit": -balance if balance < 0 else 0.0,
+                "balance": balance,
+                "amount_currency": balance,
+            }
+
+        first, rest = parts[0], parts[1:]
+        lines.browse(suspense.id).write(values(*first))
+        for split, amount in rest:
+            lines.create(dict(
+                values(split, amount),
+                move_id=suspense.move_id.id,
+                partner_id=suspense.partner_id.id,
+                currency_id=suspense.currency_id.id,
+            ))
+        self.env.flush_all()
+        self.move_id.invalidate_recordset()
+        self.invalidate_recordset()
+        if abs(sum(self.move_id.line_ids.mapped("balance"))) > 0.005:
+            raise UserError(_("Splitting %s left the entry unbalanced.", self.display_name))
 
     def action_matcher_apply_rule(self):
         """Book the selected lines by the rule that matches them."""

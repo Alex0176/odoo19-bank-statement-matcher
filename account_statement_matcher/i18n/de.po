@@ -822,7 +822,9 @@ msgstr ""
 
 #: code:addons/account_statement_matcher/models/account_bank_statement_line.py:0
 msgid "%s was already paid back; it cannot be taken out of the private list."
-msgstr "%s wurde schon zurückgezahlt und kann nicht mehr aus der Privatliste genommen werden."
+msgstr ""
+"%s wurde schon zurückgezahlt und kann nicht mehr aus der Privatliste "
+"genommen werden."
 
 #: model:ir.model.fields,field_description:account_statement_matcher.field_account_bank_statement_line__journal_private_account_id
 #: model:ir.model.fields,field_description:account_statement_matcher.field_account_journal__matcher_private_account_id
@@ -848,7 +850,8 @@ msgstr "Währung"
 
 #: code:addons/account_statement_matcher/models/account_bank_statement_line.py:0
 msgid "Journal %s has no account for private payments (journal settings)."
-msgstr "Journal %s hat kein Konto für private Zahlungen (Journal-Einstellungen)."
+msgstr ""
+"Journal %s hat kein Konto für private Zahlungen (Journal-Einstellungen)."
 
 #: model_terms:ir.ui.view,arch_db:account_statement_matcher.view_private_settle_wizard_form
 msgid "Mark as paid back"
@@ -927,7 +930,8 @@ msgstr "Der Betrag wird auf das Privatkonto des Journals gebucht. Fortfahren?"
 
 #: model:ir.model.fields,help:account_statement_matcher.field_account_bank_statement_line__matcher_private_settled_date
 msgid "The day the private amount was transferred back to the company."
-msgstr "Der Tag, an dem der private Betrag an die Firma zurücküberwiesen wurde."
+msgstr ""
+"Der Tag, an dem der private Betrag an die Firma zurücküberwiesen wurde."
 
 #: model:ir.model.fields,field_description:account_statement_matcher.field_account_statement_private_settle_wizard__total
 msgid "Total to transfer"
@@ -936,7 +940,6 @@ msgstr "Zu überweisender Betrag"
 #: model_terms:ir.ui.view,arch_db:account_statement_matcher.view_private_settle_wizard_form
 msgid "e.g. transfer of 13.11."
 msgstr "z. B. Überweisung vom 13.11."
-
 
 #. module: account_statement_matcher
 msgid "Search all open lines again"
@@ -982,3 +985,153 @@ msgstr "%(n)s offene Zeilen erneut durchsucht, %(f)s mit Vorschlag."
 #: model:ir.model.fields.selection,name:account_statement_matcher.selection__account_statement_match_candidate__rule__pay_journal
 msgid "Amount and means of payment"
 msgstr "Betrag und Zahlungsart"
+
+#. module: account_statement_matcher
+msgid "Split by amounts in the text"
+msgstr "Nach Beträgen im Text aufteilen"
+
+#. module: account_statement_matcher
+msgid ""
+"Some payments say in their text what they consist of. A payment of payroll "
+"taxes to an Austrian tax office reads 2602+41250L+19500DB+1750DZ: the "
+"period, then each amount in cents followed by the code of the tax. With one "
+"line per code here, such a payment is booked in parts, each on its own "
+"account. When the text names a code that is not listed, or the parts do not "
+"add up to the payment, the whole amount goes to the account of the rule. A "
+"text whose parts add up under these codes makes the rule apply even without "
+"a keyword."
+msgstr ""
+"Manche Zahlungen sagen im Text, woraus sie bestehen. Eine Zahlung der "
+"Lohnabgaben an ein österreichisches Finanzamt lautet "
+"2602+41250L+19500DB+1750DZ: der Zeitraum, dann jeder Betrag in Cent, gefolgt"
+" vom Kürzel der Abgabe. Mit einer Zeile je Kürzel wird so eine Zahlung in "
+"Teilen gebucht, jeder auf sein Konto. Nennt der Text ein Kürzel, das hier "
+"fehlt, oder ergeben die Teile nicht die Zahlung, geht der ganze Betrag auf "
+"das Konto der Regel. Ein Text, dessen Teile unter diesen Kürzeln aufgehen, "
+"lässt die Regel auch ohne Stichwort greifen."
+
+#. module: account_statement_matcher
+msgid "Bank Line Booking Rule Split"
+msgstr "Aufteilung einer Buchungsregel"
+
+#. module: account_statement_matcher
+msgid ""
+"The letters that follow the amount in the bank text, for example L, DB or "
+"DZ."
+msgstr ""
+"Die Buchstaben, die im Banktext auf den Betrag folgen, zum Beispiel L, DB "
+"oder DZ."
+
+#. module: account_statement_matcher
+msgid "Code"
+msgstr "Kürzel"
+
+#. module: account_statement_matcher
+msgid ""
+"Split code %s: a code is one to six letters, as they follow the amount in "
+"the bank text."
+msgstr ""
+"Kürzel %s: Ein Kürzel besteht aus ein bis sechs Buchstaben, so wie sie im "
+"Banktext auf den Betrag folgen."
+
+#. module: account_statement_matcher
+msgid ""
+"Split %(code)s: %(account)s is a receivable, payable, bank or credit card "
+"account. A rule books on a plain account; open items are settled by the "
+"search."
+msgstr ""
+"Aufteilung %(code)s: %(account)s ist ein Forderungs-, Verbindlichkeits-, "
+"Bank- oder Kreditkartenkonto. Eine Regel bucht auf ein einfaches Konto; "
+"offene Posten gleicht die Suche aus."
+
+#. module: account_statement_matcher
+msgid "Splitting %s left the entry unbalanced."
+msgstr "Die Aufteilung von %s hat die Buchung unausgeglichen hinterlassen."
+
+#. module: account_statement_matcher
+msgid "Payroll Voucher Account"
+msgstr "Konto des Lohn-Buchungsbelegs"
+
+#. module: account_statement_matcher
+msgid "Payroll Voucher Accounts"
+msgstr "Konten des Lohn-Buchungsbelegs"
+
+#. module: account_statement_matcher
+msgid "Account on the voucher"
+msgstr "Konto am Beleg"
+
+#. module: account_statement_matcher
+msgid "Name on the voucher"
+msgstr "Bezeichnung am Beleg"
+
+#. module: account_statement_matcher
+msgid "An account of the voucher is mapped once per company."
+msgstr "Ein Konto des Belegs wird je Unternehmen einmal zugeordnet."
+
+#. module: account_statement_matcher
+msgid "Import Payroll Voucher"
+msgstr "Lohn-Buchungsbeleg einlesen"
+
+#. module: account_statement_matcher
+msgid "Voucher (PDF)"
+msgstr "Buchungsbeleg (PDF)"
+
+#. module: account_statement_matcher
+msgid "Booking date"
+msgstr "Buchungsdatum"
+
+#. module: account_statement_matcher
+msgid "Empty: the last day of the month the voucher is for."
+msgstr "Leer: der letzte Tag des Monats, für den der Beleg gilt."
+
+#. module: account_statement_matcher
+msgid "The file could not be read as a PDF: %s"
+msgstr "Die Datei konnte nicht als PDF gelesen werden: %s"
+
+#. module: account_statement_matcher
+msgid ""
+"No posting voucher found in the file: a page titled 'Buchungsbeleg' with "
+"account, name and amount per line is expected."
+msgstr ""
+"Kein Buchungsbeleg in der Datei gefunden: Erwartet wird eine Seite mit dem "
+"Titel „Buchungsbeleg“ und Konto, Bezeichnung und Betrag je Zeile."
+
+#. module: account_statement_matcher
+msgid "The voucher does not balance: debit and credit differ by %s."
+msgstr "Der Beleg geht nicht auf: Soll und Haben weichen um %s ab."
+
+#. module: account_statement_matcher
+msgid "The voucher names no month; enter the booking date."
+msgstr "Der Beleg nennt keinen Monat; bitte das Buchungsdatum eintragen."
+
+#. module: account_statement_matcher
+msgid ""
+"These accounts of the voucher are not mapped to an account of the company (Accounting > Configuration > Payroll Voucher Accounts):\n"
+"%s"
+msgstr ""
+"Diese Konten des Belegs sind keinem Konto des Unternehmens zugeordnet (Buchhaltung > Konfiguration > Konten des Lohn-Buchungsbelegs):\n"
+"%s"
+
+#. module: account_statement_matcher
+msgid "Payroll %s"
+msgstr "Lohnverrechnung %s"
+
+#. module: account_statement_matcher
+msgid "%s is already booked in this journal."
+msgstr "%s ist in diesem Journal bereits gebucht."
+
+#. module: account_statement_matcher
+msgid ""
+"The posting voucher of the payroll run becomes a draft journal entry:\n"
+"                    gross salary and employer's charges as expenses, net pay, taxes and\n"
+"                    contributions on their clearing accounts. Booking rules then clear\n"
+"                    those accounts with the payments."
+msgstr ""
+"Aus dem Buchungsbeleg der Lohnverrechnung wird eine Buchung im Entwurf: "
+"Bruttogehalt und Dienstgeberabgaben als Aufwand, Nettolohn, Steuern und "
+"Beiträge auf ihren Verrechnungskonten. Buchungsregeln gleichen diese Konten "
+"dann mit den Zahlungen aus."
+
+#. module: account_statement_matcher
+msgid "Create entry"
+msgstr "Buchung anlegen"

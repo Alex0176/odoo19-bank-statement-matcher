@@ -130,3 +130,21 @@ English source, German included (`i18n/de.po`).
 ## License
 
 AGPL-3. See `LICENSE`.
+
+## Payroll
+
+Salaries are paid net, taxes and contributions go to several offices. Booked
+from the bank alone, the net pay looks like the salary and the wage tax like a
+cost of the employer. Two things put that right:
+
+* **Import Payroll Voucher** (Accounting > Accounting) turns the posting voucher
+  of the payroll run (a PDF page titled *Buchungsbeleg* with account, name and
+  amount per line) into a draft journal entry: gross salary and employer's
+  charges as expenses, everything owed on clearing accounts. Accounts of the
+  voucher that have no account of the same number are mapped once under
+  *Configuration > Payroll Voucher Accounts*.
+* **Booking rules** clear those accounts with the payments. A rule can split a
+  payment by the amounts its text lists: `2602+41250L+19500DB+1750DZ`, as a
+  payment of payroll taxes to an Austrian tax office reads, is booked in three
+  parts, one per code. Any doubt (unknown code, parts not adding up) books the
+  whole amount on the account of the rule.

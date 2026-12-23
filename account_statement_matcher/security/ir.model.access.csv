@@ -5,3 +5,8 @@ access_match_wizard_user,account.statement.match.wizard.user,model_account_state
 access_booking_rule_user,account.statement.booking.rule.user,model_account_statement_booking_rule,account.group_account_user,1,0,0,0
 access_booking_rule_manager,account.statement.booking.rule.manager,model_account_statement_booking_rule,account.group_account_manager,1,1,1,1
 access_private_settle_wizard_user,account.statement.private.settle.wizard.user,model_account_statement_private_settle_wizard,account.group_account_user,1,1,1,1
+access_booking_rule_split_user,account.statement.booking.rule.split.user,model_account_statement_booking_rule_split,account.group_account_user,1,0,0,0
+access_booking_rule_split_manager,account.statement.booking.rule.split.manager,model_account_statement_booking_rule_split,account.group_account_manager,1,1,1,1
+access_payroll_account_user,account.statement.payroll.account.user,model_account_statement_payroll_account,account.group_account_user,1,0,0,0
+access_payroll_account_manager,account.statement.payroll.account.manager,model_account_statement_payroll_account,account.group_account_manager,1,1,1,1
+access_payroll_voucher_wizard_user,account.statement.payroll.voucher.wizard.user,model_account_statement_payroll_voucher_wizard,account.group_account_user,1,1,1,1
